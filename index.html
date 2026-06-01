@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i-SOL · 아이솔 | Working Mock-up Partner</title>
+<meta name="description" content="아이솔(i-SOL) — 전장 통합 · 인터랙션 · 워킹 목업. 생각에 해법을 더하는 개발 파트너.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0c;--soft:#16161a;--soft2:#101013;--gold:#c6a975;--goldl:#dec99f;--bronze:#9e8252;
+  --t1:#f4f0e7;--t2:#b4ada0;--t3:#857e70;--border:#2e2a22;--max:1180px;}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--t1);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden;word-break:keep-all;overflow-wrap:break-word}
+a{color:inherit;text-decoration:none} img{display:block;max-width:100%}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+section{padding:110px 0}
+.eyebrow{display:inline-block;background:#211c13;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px;padding:7px 16px;border-radius:20px;margin-bottom:22px}
+h2.title{font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.2;letter-spacing:-.5px}
+.lead{color:var(--t2);font-size:16px;margin-top:14px;max-width:760px}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:18px 30px;transition:.3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(10,10,12,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:14px 30px}
+nav .brand{font-weight:900;letter-spacing:3px;color:var(--goldl);font-size:19px}
+nav .links{display:flex;gap:28px;font-size:14px;font-weight:500;color:var(--t2)}
+nav .links a:hover{color:var(--goldl)}
+.navtoggle{display:none;background:none;border:0;color:var(--goldl);font-size:24px;cursor:pointer}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center}
+.hero-bg{position:absolute;inset:0;background:url('assets/hero.jpg') center/cover no-repeat;z-index:0}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,10,.97),rgba(8,8,10,.82) 42%,rgba(8,8,10,.5))}
+.hero-inner{position:relative;z-index:2}
+.hero h1{font-size:clamp(34px,6vw,72px);font-weight:900;line-height:1.1;letter-spacing:-1px;margin:18px 0 10px}
+.hero h1 .g{color:var(--goldl);display:block}
+.hero .sub{color:var(--t2);font-size:clamp(14px,1.6vw,18px);max-width:640px;margin-top:18px;line-height:1.7}
+.hero .ko{color:var(--t1);font-size:clamp(15px,1.8vw,20px);font-weight:500;margin-top:26px}
+.hero .rule{width:54px;height:3px;background:var(--gold);margin:30px 0 0}
+.scrolldown{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);color:var(--t3);font-size:12px;letter-spacing:2px;z-index:2}
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:60px;align-items:center}
+.stats{display:flex;gap:38px;margin-top:36px;flex-wrap:wrap}
+.stat b{display:block;font-size:44px;font-weight:900;color:var(--gold);line-height:1}
+.stat span{color:var(--t3);font-size:13px;letter-spacing:1px}
+.about-card{background:var(--soft);border:1px solid var(--border);border-radius:20px;padding:34px}
+.about-card .row{padding:16px 0;border-bottom:1px solid var(--border)} .about-card .row:last-child{border-bottom:0}
+.about-card .k{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:2px}
+.about-card .v{font-size:17px;font-weight:700;margin-top:4px} .about-card .s{color:var(--t3);font-size:13px;margin-top:2px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:46px}
+.cap,.trend,.step{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:30px}
+.cap-tag,.t-tag,.s-num{display:block;color:var(--gold);font-size:11px;font-weight:700;letter-spacing:1.5px}
+.cap h3,.trend h3,.step h3{font-size:20px;font-weight:700;margin:10px 0 10px}
+.cap p,.trend p,.step p{color:var(--t2);font-size:14px}
+.t-num{font-size:30px;font-weight:900;color:var(--bronze);float:right;line-height:1}
+.trend{cursor:pointer;transition:transform .3s,border-color .3s}
+.trend:hover{transform:translateY(-5px);border-color:var(--gold)}
+.trend .more{display:inline-block;margin-top:16px;color:var(--goldl);font-size:13px;font-weight:700}
+.trend .more b{transition:.25s} .trend:hover .more b{margin-left:5px}
+.sec-dark{background:var(--soft2)}
+/* tech stack */
+.tgroup{display:flex;gap:24px;align-items:flex-start;padding:24px 0;border-top:1px solid var(--border)}
+.tgroup:first-child{border-top:0}
+.tg-label{flex:0 0 200px;color:var(--goldl);font-size:15px;font-weight:700;padding-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip-s{background:var(--soft);border:1px solid var(--border);color:var(--t1);font-size:13px;font-weight:500;padding:8px 16px;border-radius:20px}
+.techbox{margin-top:40px}
+/* why */
+.why-card{background:var(--soft);border:1px solid var(--border);border-radius:18px;padding:34px}
+.why-num{font-size:38px;font-weight:900;color:var(--gold);line-height:1}
+.why-card h3{font-size:20px;font-weight:700;margin:14px 0 12px}
+.why-card p{color:var(--t2);font-size:14px;line-height:1.6}
+/* timeline */
+.timeline{position:relative;margin-top:46px;padding-left:8px}
+.timeline::before{content:"";position:absolute;left:92px;top:6px;bottom:6px;width:2px;background:var(--border)}
+.tl-item{position:relative;display:flex;align-items:flex-start;gap:30px;padding:14px 0}
+.tl-year{flex:0 0 84px;text-align:right;color:var(--gold);font-size:20px;font-weight:900}
+.tl-dot{position:relative;flex:0 0 14px;width:14px;height:14px;border-radius:50%;background:var(--gold);margin-top:6px;box-shadow:0 0 0 4px var(--bg)}
+.tl-item p{color:var(--t2);font-size:15px;padding-top:3px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 36px}
+.fbtn{background:transparent;border:1px solid var(--border);color:var(--t2);padding:9px 18px;border-radius:20px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:.25s}
+.fbtn:hover{border-color:var(--gold);color:var(--goldl)}
+.fbtn.active{background:var(--gold);border-color:var(--gold);color:#1a1408}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.proj{background:var(--soft);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s;cursor:pointer}
+.proj:hover{transform:translateY(-6px);border-color:var(--gold)}
+.proj-img{position:relative;background:#0e0e11;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.proj-img img{width:100%;height:100%;object-fit:contain}
+.zoom{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(10,10,12,.6);border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;opacity:0;transition:.25s}
+.zoom i{width:13px;height:13px;border:2px solid var(--goldl);border-radius:50%;position:relative}
+.zoom i::after{content:"";position:absolute;width:2px;height:7px;background:var(--goldl);right:-4px;top:9px;transform:rotate(-45deg)}
+.proj:hover .zoom{opacity:1}
+.proj-body{padding:20px 22px 24px}
+.proj-year{color:var(--gold);font-size:11px;font-weight:700}
+.proj-body h3{font-size:17px;font-weight:700;margin:7px 0 9px}
+.proj-body p{color:var(--t2);font-size:13px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.logos{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:46px}
+.logo{background:#fff;border-radius:12px;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;padding:6px;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:contain}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.faq{max-width:880px;margin:40px auto 0}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:0;color:var(--t1);font-family:inherit;font-size:18px;font-weight:700;text-align:left;padding:24px 0;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq-q span{color:var(--gold);font-size:24px;transition:.3s}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{color:var(--t2);font-size:15px;padding:0 0 24px}
+.contact{text-align:center;background:var(--soft2)}
+.contact h2{font-size:clamp(28px,4vw,46px);font-weight:900}
+.contact .cta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:30px;background:var(--soft);border:1px solid var(--border);border-radius:30px;padding:14px 28px;align-items:center}
+.contact .cta a{color:var(--goldl);font-weight:700} .contact .cta span{color:var(--t3)}
+footer{padding:34px 0;border-top:1px solid var(--border);text-align:center;color:var(--t3);font-size:13px;letter-spacing:1px}
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+.modal.open{display:flex}
+.modal-bg{position:absolute;inset:0;background:rgba(5,5,7,.86);backdrop-filter:blur(6px)}
+.modal-box{position:relative;z-index:2;width:100%;max-width:1000px;max-height:90vh;overflow-y:auto;background:#0e0e12;border:1px solid var(--border);border-radius:20px;padding:30px}
+.modal-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:var(--soft);border:1px solid var(--border);color:var(--goldl);font-size:18px;cursor:pointer;z-index:3}
+.modal-x:hover{border-color:var(--gold)}
+.m-stage{background:#000;border:1px solid var(--border);border-radius:14px;height:min(58vh,520px);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.m-stage img{max-width:100%;max-height:100%;object-fit:contain}
+.m-thumbs{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.m-thumbs img{width:92px;height:64px;object-fit:cover;border-radius:8px;border:2px solid transparent;cursor:pointer;background:#000;opacity:.6;transition:.2s}
+.m-thumbs img.active,.m-thumbs img:hover{opacity:1;border-color:var(--gold)}
+.m-meta{margin-top:22px}
+.m-meta .py{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px}
+.m-meta h3{font-size:25px;font-weight:900;margin:8px 0 14px}
+.m-meta p{color:var(--t2);font-size:15px;line-height:1.7}
+.m-trend .t-tag{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:2px}
+.m-trend h3{font-size:28px;font-weight:900;margin:10px 0 18px}
+.m-trend .m-detail{color:var(--t2);font-size:16px;line-height:1.8}
+.m-trend ul{list-style:none;margin:22px 0 0;padding:0}
+.m-trend li{position:relative;color:var(--t1);font-size:15px;padding:11px 0 11px 22px;border-top:1px solid var(--border)}
+.m-trend li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+@media(max-width:900px){
+  nav .links{position:fixed;inset:0 0 auto 0;flex-direction:column;background:rgba(10,10,12,.98);padding:90px 30px 30px;gap:22px;transform:translateY(-110%);transition:.35s;font-size:18px}
+  nav .links.show{transform:none} .navtoggle{display:block;z-index:60}
+  .about-grid{grid-template-columns:1fr;gap:34px} .grid3,.pgrid,.steps{grid-template-columns:repeat(2,1fr)}
+  .logos{grid-template-columns:repeat(3,1fr)} section{padding:78px 0}
+  .tgroup{flex-direction:column;gap:12px} .tg-label{flex-basis:auto}
+}
+@media(max-width:560px){.grid3,.grid2,.pgrid,.steps{grid-template-columns:1fr} .logos{grid-template-columns:repeat(2,1fr)} .modal-box{padding:18px}}
+</style>
+</head>
+<body>
+<nav id="nav">
+  <a href="#top" class="brand">i-SOL</a>
+  <button class="navtoggle" id="navtoggle" aria-label="menu">☰</button>
+  <div class="links" id="links">
+    <a href="#about">Company</a><a href="#make">What We Make</a><a href="#portfolio">Portfolio</a>
+    <a href="#clients">Clients</a><a href="#process">Process</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="wrap hero-inner">
+    <span class="eyebrow">IDEA + SOLUTION</span>
+    <h1>Think it.<span class="g">We&rsquo;ll move it.</span></h1>
+    <div class="rule"></div>
+    <p class="sub">Electronics Integration · Interaction · Working Mock-up<br>생각에 해법을 더하는 개발 파트너, 아이솔</p>
+  </div>
+  <div class="scrolldown">SCROLL ↓</div>
+</header>
+
+<section id="about"><div class="wrap">
+  <span class="eyebrow reveal">01 · COMPANY</span>
+  <div class="about-grid">
+    <div>
+      <h2 class="title reveal">아이솔은 생각(IDEA)에<br>해법(SOLUTION)을 더합니다</h2>
+      <p class="lead reveal">2016년 설립된 하드웨어·소프트웨어 통합 개발회사입니다. 깨어있는 생각으로 끊임없이 탐구하고, 급변하는 기술 흐름을 주저 없이 받아들이며, 고객의 문제에 가장 빠른 해법을 찾기 위해 정진합니다.</p>
+      <div class="stats reveal">
+        <div class="stat"><b>2016</b><span>설립</span></div>
+        <div class="stat"><b data-count="10" data-suf="+">0</b><span>YEARS</span></div>
+        <div class="stat"><b data-count="100" data-suf="+">0</b><span>PROJECTS</span></div>
+        <div class="stat"><b data-count="14" data-suf="">0</b><span>CLIENTS</span></div>
+      </div>
+    </div>
+    <div class="about-card reveal">
+      <div class="row"><div class="k">INTRODUCTION</div><div class="v">IDEA + SOLUTION</div><div class="s">생각 + 해법</div></div>
+      <div class="row"><div class="k">URL</div><div class="v">www.i-sol.co.kr</div></div>
+      <div class="row"><div class="k">LOCATION</div><div class="v">광명G타워 B동 430호</div><div class="s">경기도 광명시 소하로 190</div></div>
+    </div>
+  </div>
+  <div class="grid3"><article class="cap reveal"><span class="cap-tag">MECHANICAL</span>
+    <h3>기구 설계</h3><p>CNC · 3D 프린팅 · 알루미늄/아크릴 가공</p></article>
+<article class="cap reveal"><span class="cap-tag">ELECTRONICS</span>
+    <h3>전장 시스템</h3><p>PCB 설계 · MCU 제어 · 센서/모터 통합</p></article>
+<article class="cap reveal"><span class="cap-tag">FIRMWARE</span>
+    <h3>펌웨어</h3><p>8/32bit MCU · CAN/LIN · BLE/Wi-Fi</p></article>
+<article class="cap reveal"><span class="cap-tag">SOFTWARE</span>
+    <h3>소프트웨어</h3><p>Windows App · Android App · UI 제어</p></article>
+<article class="cap reveal"><span class="cap-tag">UX / HMI</span>
+    <h3>사용자 경험</h3><p>인터랙션 시나리오 · 터치/음성 인터페이스</p></article>
+<article class="cap reveal"><span class="cap-tag">CONTENTS</span>
+    <h3>연출 · 콘텐츠</h3><p>조명 연출 · 디스플레이 · 디지털 트윈</p></article></div>
+</div></section>
+
+<section id="make" class="sec-dark"><div class="wrap">
+  <span class="eyebrow reveal">02 · WHAT WE MAKE</span>
+  <h2 class="title reveal">목업의 패러다임이 바뀌고 있습니다</h2>
+  <p class="lead reveal">‘보여주는 모형’에서 움직이고 · 반응하고 · 연결되는 프로토타입으로. 카드를 클릭하면 각 변화를 자세히 볼 수 있습니다.</p>
+  <div class="grid2"><article class="trend reveal" data-i="0" tabindex="0" role="button" aria-label="외관 재현을 넘어, 실제 동작을 검증 자세히 보기">
+    <span class="t-num">01</span><span class="t-tag">STATIC → WORKING</span>
+    <h3>외관 재현을 넘어, 실제 동작을 검증</h3><p>‘보여주는 모형’에서 실제로 동작하고 UX를 검증하는 워킹 목업으로.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="1" tabindex="0" role="button" aria-label="목업 한 대가, 하나의 소형 제품 자세히 보기">
+    <span class="t-num">02</span><span class="t-tag">EMBEDDED SYSTEM</span>
+    <h3>목업 한 대가, 하나의 소형 제품</h3><p>MCU·통신·센서·전원까지 전기·전자 시스템을 통째로 설계·집적합니다.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="2" tabindex="0" role="button" aria-label="기계적 움직임을 넘어, 시나리오로 자세히 보기">
+    <span class="t-num">03</span><span class="t-tag">PROGRAMMING</span>
+    <h3>기계적 움직임을 넘어, 시나리오로</h3><p>시나리오 기반 동작·앱·무선·센서 반응형 인터랙션을 구현합니다.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="3" tabindex="0" role="button" aria-label="사용 경험을 검증하는 HMI 목업 자세히 보기">
+    <span class="t-num">04</span><span class="t-tag">HMI</span>
+    <h3>사용 경험을 검증하는 HMI 목업</h3><p>터치·햅틱·음성·제스처·인터랙티브 디스플레이까지.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="4" tabindex="0" role="button" aria-label="실물과 디지털의 실시간 연결 자세히 보기">
+    <span class="t-num">05</span><span class="t-tag">DIGITAL TWIN</span>
+    <h3>실물과 디지털의 실시간 연결</h3><p>Unity·Unreal·IoT·CANoe·ROS와 결합한 실물+디지털 융합.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="5" tabindex="0" role="button" aria-label="수작업에서, 디지털·임베디드 제작으로 자세히 보기">
+    <span class="t-num">06</span><span class="t-tag">MANUFACTURING</span>
+    <h3>수작업에서, 디지털·임베디드 제작으로</h3><p>CNC·3D 프린팅·PCB·펌웨어·앱까지 통합 제작.</p><span class="more">자세히 보기 <b>→</b></span></article>
+<article class="trend reveal" data-i="6" tabindex="0" role="button" aria-label="전시물이 아니라, 브랜드 경험 플랫폼 자세히 보기">
+    <span class="t-num">07</span><span class="t-tag">EXPERIENCE</span>
+    <h3>전시물이 아니라, 브랜드 경험 플랫폼</h3><p>관람객이 직접 조작하고 체험하는 인터랙티브 공간으로.</p><span class="more">자세히 보기 <b>→</b></span></article></div>
+</div></section>
+
+<section id="tech"><div class="wrap">
+  <span class="eyebrow reveal">CAPABILITIES</span>
+  <h2 class="title reveal">보유 기술 스택</h2>
+  <p class="lead reveal">기구 가공부터 전장·통신·소프트웨어·시뮬레이션까지 — 한 팀이 전 영역의 기술을 직접 다룹니다.</p>
+  <div class="techbox"><div class="tgroup reveal"><span class="tg-label">제어 · 전장</span>
+    <div class="chips"><span class="chip-s">MCU 제어</span><span class="chip-s">PCB 설계</span><span class="chip-s">센서 인터페이스</span><span class="chip-s">모터 제어</span><span class="chip-s">배터리 · 충전 회로</span><span class="chip-s">LED 라이팅</span></div></div>
+<div class="tgroup reveal"><span class="tg-label">통신</span>
+    <div class="chips"><span class="chip-s">CAN</span><span class="chip-s">LIN</span><span class="chip-s">BLE</span><span class="chip-s">Wi-Fi</span></div></div>
+<div class="tgroup reveal"><span class="tg-label">디스플레이 · 소프트웨어</span>
+    <div class="chips"><span class="chip-s">LCD / OLED UI</span><span class="chip-s">Windows App</span><span class="chip-s">Android App</span><span class="chip-s">GUI 애니메이션</span></div></div>
+<div class="tgroup reveal"><span class="tg-label">시뮬레이션 · 연동</span>
+    <div class="chips"><span class="chip-s">Unity</span><span class="chip-s">Unreal Engine</span><span class="chip-s">IoT 플랫폼</span><span class="chip-s">CANoe</span><span class="chip-s">ROS</span><span class="chip-s">실시간 데이터</span></div></div>
+<div class="tgroup reveal"><span class="tg-label">제작 · 가공</span>
+    <div class="chips"><span class="chip-s">CNC</span><span class="chip-s">3D 프린팅</span><span class="chip-s">레이저 가공</span><span class="chip-s">알루미늄 · 아크릴 가공</span><span class="chip-s">펌웨어 개발</span></div></div></div>
+</div></section>
+
+<section id="portfolio" class="sec-dark"><div class="wrap">
+  <span class="eyebrow reveal">03 · PORTFOLIO</span>
+  <h2 class="title reveal">프로젝트 포트폴리오</h2>
+  <p class="lead reveal">전장 통합 · 인터랙션 · 워킹 목업 — 카드를 클릭하면 이미지와 상세 내용을 크게 볼 수 있습니다.</p>
+  <div class="filters reveal"><button class="fbtn active" data-f="all">ALL</button><button class="fbtn" data-f="2017">2017</button><button class="fbtn" data-f="2018">2018</button><button class="fbtn" data-f="2019">2019</button><button class="fbtn" data-f="2020">2020</button><button class="fbtn" data-f="2021">2021</button><button class="fbtn" data-f="2022">2022</button><button class="fbtn" data-f="2023">2023</button><button class="fbtn" data-f="2024">2024</button><button class="fbtn" data-f="2025">2025</button></div>
+  <div class="pgrid" id="pgrid"><article class="proj reveal" data-year="2017" data-i="0" tabindex="0" role="button" aria-label="안개소산장치 제어 시스템 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p00_h.jpg" alt="안개소산장치 제어 시스템"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2017 · FOG DISSIPATION CONTROL</span>
+        <h3>안개소산장치 제어 시스템</h3>
+        <p>한국교통대학교의 시정거리 측정 알고리즘으로 가시거리를 측정하고, 보일러로 데운 이온입자 온풍을 강풍기로 대기에 발사해 시정거리를 확대하는 제어 시스템입니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2017" data-i="1" tabindex="0" role="button" aria-label="서연이화 SF-A1 통합 시스템 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p01_h.jpg" alt="서연이화 SF-A1 통합 시스템"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2017 · SEOYON E-HWA · SF-A1</span>
+        <h3>서연이화 SF-A1 통합 시스템</h3>
+        <p>서연이화에서 제작한 비즈모델(SF-A1)의 조명 및 구동을 하나로 통합하는 제어 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2018" data-i="2" tabindex="0" role="button" aria-label="2019 CES KIA R.E.A.D. 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p02_h.jpg" alt="2019 CES KIA R.E.A.D."><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2018 · KIA · CES CONCEPT</span>
+        <h3>2019 CES KIA R.E.A.D.</h3>
+        <p>KIA R.E.A.D. 모델의 전장 시스템. Affectiva 기술로 탑승자의 감정을, 스티어링휠 심박센서로 심박을 측정해 경로를 추천하고 향기·마사지·사운드·시각효과를 구현했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2019" data-i="3" tabindex="0" role="button" aria-label="서연이화 SF-A2 통합 시스템 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p03_h.jpg" alt="서연이화 SF-A2 통합 시스템"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2019 · SEOYON E-HWA · SF-A2</span>
+        <h3>서연이화 SF-A2 통합 시스템</h3>
+        <p>비즈모델(SF-A2) 통합 시스템. Morphing Smart Surface, Real Wood·Stone·Metal, Artificial Leather 등 첨단 소재 연출과 통합 제어를 구현했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2020" data-i="4" tabindex="0" role="button" aria-label="청라국제도시 전광판 제어기 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p04_h.jpg" alt="청라국제도시 전광판 제어기"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2020 · CHEONGNA · DISPLAY CONTROLLER</span>
+        <h3>청라국제도시 전광판 제어기</h3>
+        <p>청라국제도시 전광판의 콘텐츠 연출과 시간 제어를 담당하는 전광판 제어기를 제작했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2020" data-i="5" tabindex="0" role="button" aria-label="SAMSUNG Automotive Memory 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p05_h.jpg" alt="SAMSUNG Automotive Memory"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2020 · SAMSUNG · MODEL &amp; STAGING</span>
+        <h3>SAMSUNG Automotive Memory</h3>
+        <p>삼성 오토모티브 메모리 모델을 제작하고 전시 연출을 진행했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2020" data-i="6" tabindex="0" role="button" aria-label="KAIST 생쥐 훈련·관리 시스템 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p06_h.jpg" alt="KAIST 생쥐 훈련·관리 시스템"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2020 · KAIST · LIFE SCIENCE</span>
+        <h3>KAIST 생쥐 훈련·관리 시스템</h3>
+        <p>KAIST 생명과학과의 생쥐 훈련 및 관리 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2021" data-i="7" tabindex="0" role="button" aria-label="GENESIS X 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p07_h.jpg" alt="GENESIS X 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2021 · GENESIS · CONCEPT</span>
+        <h3>GENESIS X 컨셉카</h3>
+        <p>GENESIS X 컨셉카의 전장 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2021" data-i="8" tabindex="0" role="button" aria-label="2022 CES HYUNDAI Personal Mobility 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p08_h.jpg" alt="2022 CES HYUNDAI Personal Mobility"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2021 · HYUNDAI · CES</span>
+        <h3>2022 CES HYUNDAI Personal Mobility</h3>
+        <p>2022 CES HYUNDAI Personal Mobility 모델의 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2021" data-i="9" tabindex="0" role="button" aria-label="㈜BEOKO UV Portable Lighting 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p09_h.jpg" alt="㈜BEOKO UV Portable Lighting"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2021 · BEOKO · PRODUCT</span>
+        <h3>㈜BEOKO UV Portable Lighting</h3>
+        <p>㈜BEOKO의 UV Portable Lighting 제품을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2022" data-i="10" tabindex="0" role="button" aria-label="GENESIS SPEEDIUM 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p10_h.jpg" alt="GENESIS SPEEDIUM 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2022 · GENESIS · CONCEPT</span>
+        <h3>GENESIS SPEEDIUM 컨셉카</h3>
+        <p>GENESIS SPEEDIUM 컨셉카의 전장 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2022" data-i="11" tabindex="0" role="button" aria-label="GENESIS CONVERTIBLE 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p11_h.jpg" alt="GENESIS CONVERTIBLE 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2022 · GENESIS · CONCEPT</span>
+        <h3>GENESIS CONVERTIBLE 컨셉카</h3>
+        <p>GENESIS CONVERTIBLE 컨셉카의 전장 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2022" data-i="12" tabindex="0" role="button" aria-label="2023 CES HYUNDAI MOBIS M VISION TO / HI 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p12_h.jpg" alt="2023 CES HYUNDAI MOBIS M VISION TO / HI"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2022 · HYUNDAI MOBIS · CES</span>
+        <h3>2023 CES HYUNDAI MOBIS M VISION TO / HI</h3>
+        <p>2023 CES HYUNDAI MOBIS M VISION TO / HI 모델의 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2022" data-i="13" tabindex="0" role="button" aria-label="2022 서울 수소박람회 HYUNDAI MOBIS 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p13_h.jpg" alt="2022 서울 수소박람회 HYUNDAI MOBIS"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2022 · HYUNDAI MOBIS · EXPO</span>
+        <h3>2022 서울 수소박람회 HYUNDAI MOBIS</h3>
+        <p>2022 서울 수소박람회 HYUNDAI MOBIS M VISION / TOGO의 전장 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2023" data-i="14" tabindex="0" role="button" aria-label="제네시스 GV80 COUPE 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p14_h.jpg" alt="제네시스 GV80 COUPE 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2023 · GENESIS · CONCEPT</span>
+        <h3>제네시스 GV80 COUPE 컨셉카</h3>
+        <p>제네시스 GV80 COUPE 컨셉카의 통합 제어 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2023" data-i="15" tabindex="0" role="button" aria-label="기아 CT 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p15_h.jpg" alt="기아 CT 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2023 · KIA · CONCEPT</span>
+        <h3>기아 CT 컨셉카</h3>
+        <p>기아 CT 컨셉카의 통합 제어 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2023" data-i="16" tabindex="0" role="button" aria-label="현대·로템 U-POD 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p16_h.jpg" alt="현대·로템 U-POD"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2023 · HYUNDAI ROTEM · MOBILITY</span>
+        <h3>현대·로템 U-POD</h3>
+        <p>현대자동차·로템 U-POD의 구조 설계와 제작, 통합 제어 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2023" data-i="17" tabindex="0" role="button" aria-label="2024 CES LG전자 Alphable 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p17_h.jpg" alt="2024 CES LG전자 Alphable"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2023 · LG · CES</span>
+        <h3>2024 CES LG전자 Alphable</h3>
+        <p>2024 CES LG전자 Alphable 모델의 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2023" data-i="18" tabindex="0" role="button" aria-label="2024 CES 현대자동차 DICE 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p18_h.jpg" alt="2024 CES 현대자동차 DICE"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2023 · HYUNDAI · CES</span>
+        <h3>2024 CES 현대자동차 DICE</h3>
+        <p>2024 CES 현대자동차 DICE의 PND 모듈 제작 및 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2024" data-i="19" tabindex="0" role="button" aria-label="GENESIS NEOLUN 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p19_h.jpg" alt="GENESIS NEOLUN 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2024 · GENESIS · WORKING MOCK-UP</span>
+        <h3>GENESIS NEOLUN 컨셉카</h3>
+        <p>GENESIS NEOLUN 컨셉카의 전장 통합 시스템과 워킹 목업을 제작했습니다. 실제 구동까지 구현한 대표 워킹 목업 프로젝트입니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2024" data-i="20" tabindex="0" role="button" aria-label="HYUNDAI NH2 컨셉카 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p20_h.jpg" alt="HYUNDAI NH2 컨셉카"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2024 · HYUNDAI · CONCEPT</span>
+        <h3>HYUNDAI NH2 컨셉카</h3>
+        <p>HYUNDAI NH2 컨셉카의 통합 제어 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="21" tabindex="0" role="button" aria-label="서연이화 OASIS 통합 시스템 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p21_h.jpg" alt="서연이화 OASIS 통합 시스템"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · SEOYON E-HWA · 2025</span>
+        <h3>서연이화 OASIS 통합 시스템</h3>
+        <p>서연이화 2025 비즈모델(OASIS)의 전장 통합 시스템을 개발했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="22" tabindex="0" role="button" aria-label="현대 소형 모빌리티 (3W / 4W) 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p22_h.jpg" alt="현대 소형 모빌리티 (3W / 4W)"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI · MICRO MOBILITY</span>
+        <h3>현대 소형 모빌리티 (3W / 4W)</h3>
+        <p>대진테크가 제작한 인도향 소형 모빌리티(3W / 4W)의 조명 및 디스플레이 연출을 작업했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="23" tabindex="0" role="button" aria-label="현대 자율주행 휠체어 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p23_h.jpg" alt="현대 자율주행 휠체어"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI · FUTURE MOBILITY</span>
+        <h3>현대 자율주행 휠체어</h3>
+        <p>현대 퓨처모빌리티 자율주행 휠체어의 휠 조명과 전동 발판 등 전동 파트를 제작했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="24" tabindex="0" role="button" aria-label="현대 수연재 (The Healing Wall) 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p24_h.jpg" alt="현대 수연재 (The Healing Wall)"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI · INSTALLATION</span>
+        <h3>현대 수연재 (The Healing Wall)</h3>
+        <p>제5회 서울도시건축비엔날레에 현대자동차가 출품한 수연재(The Healing Wall)의 조명 작업을 진행했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="25" tabindex="0" role="button" aria-label="현대 모바일냅 (헤이슬립) 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p25_h.jpg" alt="현대 모바일냅 (헤이슬립)"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI · HEY SLEEP</span>
+        <h3>현대 모바일냅 (헤이슬립)</h3>
+        <p>현대자동차 ST1 기반의 1인용 수면공간을 제작했습니다. 조명·시트·냉/난방 시스템을 구현했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="26" tabindex="0" role="button" aria-label="Urban Hopper (MobED 기반) 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p26_h.jpg" alt="Urban Hopper (MobED 기반)"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI ROBOTICS · MobED</span>
+        <h3>Urban Hopper (MobED 기반)</h3>
+        <p>현대로보틱스 MobED 기반의 Urban Hopper — 탑승·주행이 가능한 모빌리티를 제작했습니다.</p>
+      </div>
+    </article>
+<article class="proj reveal" data-year="2025" data-i="27" tabindex="0" role="button" aria-label="Golf (MobED Pro 기반) 자세히 보기">
+      <div class="proj-img"><img loading="lazy" src="assets/proj/p27_h.jpg" alt="Golf (MobED Pro 기반)"><span class="zoom"><i></i></span></div>
+      <div class="proj-body">
+        <span class="proj-year">2025 · HYUNDAI ROBOTICS · MobED PRO</span>
+        <h3>Golf (MobED Pro 기반)</h3>
+        <p>MobED Pro 기반으로 골프백 적재 시스템과 냉/온장고, 골프 악세서리 보관함 등을 제작했습니다.</p>
+      </div>
+    </article></div>
+</div></section>
+
+<section id="industries"><div class="wrap">
+  <span class="eyebrow reveal">INDUSTRIES</span>
+  <h2 class="title reveal">이런 분야에서 함께합니다</h2>
+  <p class="lead reveal">자동차 컨셉카부터 글로벌 전시, 미래 모빌리티, 조명·조형, 산업 제어까지 폭넓은 분야를 다룹니다.</p>
+  <div class="grid3"><article class="cap reveal"><span class="cap-tag">AUTOMOTIVE</span>
+    <h3>자동차 컨셉카</h3><p>제네시스·기아·현대 컨셉카의 전장 통합과 워킹 목업</p></article>
+<article class="cap reveal"><span class="cap-tag">CES · EXHIBITION</span>
+    <h3>글로벌 전시</h3><p>CES·수소박람회 등 글로벌 전시 모델 통합 시스템</p></article>
+<article class="cap reveal"><span class="cap-tag">MOBILITY</span>
+    <h3>미래 모빌리티</h3><p>자율주행·소형 모빌리티·로보틱스 기반 탑승형 제작</p></article>
+<article class="cap reveal"><span class="cap-tag">LIGHTING</span>
+    <h3>조명 · 조형</h3><p>외벽 경관조명·전광판·건축 조형물 조명 연출</p></article>
+<article class="cap reveal"><span class="cap-tag">INDUSTRIAL</span>
+    <h3>산업 · 제어</h3><p>UV 경화기·식물성장조명·생명과학 관리 시스템</p></article>
+<article class="cap reveal"><span class="cap-tag">EXPERIENCE</span>
+    <h3>경험 · 콘텐츠</h3><p>인터랙티브 전시·브랜드 체험 공간 구현</p></article></div>
+</div></section>
+
+<section id="clients" class="sec-dark"><div class="wrap">
+  <span class="eyebrow reveal">CLIENTS & PARTNERS</span>
+  <h2 class="title reveal">신뢰가 증명하는 파트너십</h2>
+  <p class="lead reveal">현대·기아·제네시스·현대모비스를 비롯한 국내 대표 기업들과 함께해 왔습니다.</p>
+  <div class="logos"><div class="logo reveal"><img loading="lazy" src="assets/logo_hyundai.jpg" alt="hyundai"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_genesis.jpg" alt="genesis"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_kia.jpg" alt="kia"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_mobis.jpg" alt="mobis"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_transys.jpg" alt="transys"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_lg.jpg" alt="lg"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_samsung.jpg" alt="samsung"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_42dot.jpg" alt="42dot"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_mobase.jpg" alt="mobase"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_seoyon.jpg" alt="seoyon"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_deokyang.jpg" alt="deokyang"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_kolon.jpg" alt="kolon"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_dsk.jpg" alt="dsk"></div>
+<div class="logo reveal"><img loading="lazy" src="assets/logo_nuriplan.jpg" alt="nuriplan"></div></div>
+</div></section>
+
+<section id="why"><div class="wrap">
+  <span class="eyebrow reveal">WHY i-SOL</span>
+  <h2 class="title reveal">왜 아이솔인가</h2>
+  <p class="lead reveal">단순 제작 업체보다, 전기·전자·제어·소프트웨어를 통합할 수 있는 기업이 시장을 선도합니다.</p>
+  <div class="grid3"><article class="why-card reveal"><span class="why-num">01</span>
+    <h3>통합할 수 있는 역량</h3><p>라이팅 · 모터 제어 · LCD/OLED · 통합 제어 · 인터랙션 · 목업 제작까지 한 팀에서 통합하는, 시스템을 완성하는 개발 파트너입니다.</p></article>
+<article class="why-card reveal"><span class="why-num">02</span>
+    <h3>민첩한 조직, 합리적 비용</h3><p>운영 관리비가 적은 소형 정예 조직 구조로, 빠른 의사결정과 합리적인 비용이 강점입니다.</p></article>
+<article class="why-card reveal"><span class="why-num">03</span>
+    <h3>고객과 함께 만드는 스토리</h3><p>기획부터 제작·퍼포먼스까지 함께 제안하고, 문제 발생 시 솔루션을 제공하며 성공적인 완성까지 끝까지 책임집니다.</p></article></div>
+</div></section>
+
+<section id="history" class="sec-dark"><div class="wrap">
+  <span class="eyebrow reveal">HISTORY</span>
+  <h2 class="title reveal">성장의 발자취 · 2016 — 2025</h2>
+  <div class="timeline"><div class="tl-item reveal"><span class="tl-year">2016</span>
+    <span class="tl-dot"></span><p>아이솔 설립</p></div>
+<div class="tl-item reveal"><span class="tl-year">2017</span>
+    <span class="tl-dot"></span><p>식물성장조명 · AUTOHUB 외벽조명 · 서연이화 SF-A1</p></div>
+<div class="tl-item reveal"><span class="tl-year">2018</span>
+    <span class="tl-dot"></span><p>DSK UV 경화기 · 2019 CES KIA R.E.A.D.</p></div>
+<div class="tl-item reveal"><span class="tl-year">2019</span>
+    <span class="tl-dot"></span><p>서연이화 SF-A2 통합 시스템</p></div>
+<div class="tl-item reveal"><span class="tl-year">2020</span>
+    <span class="tl-dot"></span><p>청라 전광판 · SAMSUNG · KAIST 생명과학</p></div>
+<div class="tl-item reveal"><span class="tl-year">2021</span>
+    <span class="tl-dot"></span><p>GENESIS X · 2022 CES HYUNDAI MOBIS / PERSONAL MOBILITY</p></div>
+<div class="tl-item reveal"><span class="tl-year">2022</span>
+    <span class="tl-dot"></span><p>GENESIS SPEEDIUM · CONVERTIBLE · 2023 CES MOBIS · 수소박람회</p></div>
+<div class="tl-item reveal"><span class="tl-year">2023</span>
+    <span class="tl-dot"></span><p>GV80 Coupe · KIA CT · U-POD · 2024 CES LG · DICE</p></div>
+<div class="tl-item reveal"><span class="tl-year">2024</span>
+    <span class="tl-dot"></span><p>GENESIS NEOLUN 워킹목업 · HYUNDAI NH2 · 모베드</p></div>
+<div class="tl-item reveal"><span class="tl-year">2025</span>
+    <span class="tl-dot"></span><p>서연이화 OASIS · 자율주행 휠체어 · Urban Hopper · 헤이슬립</p></div></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <span class="eyebrow reveal">PROCESS</span>
+  <h2 class="title reveal">이렇게 함께 진행합니다</h2>
+  <p class="lead reveal">기획부터 사후 지원까지 — 전 과정을 한 팀이 함께 설계하고 끝까지 책임집니다.</p>
+  <div class="steps"><article class="step reveal"><span class="s-num">STEP 01</span>
+    <h3>기획 · 제안</h3><p>고객과 컨셉·시나리오를 함께 설계합니다</p></article>
+<article class="step reveal"><span class="s-num">STEP 02</span>
+    <h3>설계</h3><p>기구 · 전장 · 소프트웨어를 동시에 설계합니다</p></article>
+<article class="step reveal"><span class="s-num">STEP 03</span>
+    <h3>제작 · 개발</h3><p>가공 · PCB · 펌웨어 · 앱을 직접 제작·개발합니다</p></article>
+<article class="step reveal"><span class="s-num">STEP 04</span>
+    <h3>통합 · 검증</h3><p>실제 동작·인터랙션을 통합 테스트로 검증합니다</p></article>
+<article class="step reveal"><span class="s-num">STEP 05</span>
+    <h3>설치 · 퍼포먼스</h3><p>현장 설치와 시연 운영까지 직접 진행합니다</p></article>
+<article class="step reveal"><span class="s-num">STEP 06</span>
+    <h3>사후 솔루션</h3><p>문제 발생 시 즉시 대응하고 끝까지 개선·지원합니다</p></article></div>
+</div></section>
+
+<section id="faq" class="sec-dark"><div class="wrap">
+  <span class="eyebrow reveal">FAQ</span>
+  <h2 class="title reveal">클라이언트가 가장 궁금해하는 것</h2>
+  <div class="faq"><div class="faq-item reveal"><button class="faq-q">어디까지 맡길 수 있나요?<span>+</span></button>
+    <div class="faq-a"><p>기구·전장·소프트웨어·UX·콘텐츠까지, 한 팀이 원스톱으로 진행합니다. 외주 분산 없이 하나의 창구로 소통합니다.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q">일정과 비용은 어떤가요?<span>+</span></button>
+    <div class="faq-a"><p>소형 정예 조직이라 의사결정이 빠르고, 운영비 부담이 적어 합리적인 비용으로 진행할 수 있습니다.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q">품질은 어떻게 검증하나요?<span>+</span></button>
+    <div class="faq-a"><p>외형 확인을 넘어 실제 동작과 인터랙션을 통합 테스트하고, 납품 전 실사용 환경에서 검증합니다.</p></div></div>
+<div class="faq-item reveal"><button class="faq-q">납품 후 문제가 생기면요?<span>+</span></button>
+    <div class="faq-a"><p>문제 발생 시 솔루션을 제공하며, 성공적인 완성과 안정적 운영까지 끝까지 책임집니다.</p></div></div></div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <span class="eyebrow reveal">CONTACT</span>
+  <h2 class="reveal">함께 스토리를 만들어갑니다</h2>
+  <p class="lead reveal" style="margin:14px auto 0">기획부터 제작, 퍼포먼스까지 — 생각에 해법을 더하는 통합 개발 파트너</p>
+</div><div style="height:90px"></div><footer>i-SOL · COMPANY PROFILE · 2026</footer></section>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-bg" id="modalbg"></div>
+  <div class="modal-box"><button class="modal-x" id="mx" aria-label="close">✕</button><div id="mbody"></div></div>
+</div>
+
+<script>
+const PROJ=[{"year": "2017", "sub": "FOG DISSIPATION CONTROL", "title": "안개소산장치 제어 시스템", "desc": "한국교통대학교의 시정거리 측정 알고리즘으로 가시거리를 측정하고, 보일러로 데운 이온입자 온풍을 강풍기로 대기에 발사해 시정거리를 확대하는 제어 시스템입니다.", "imgs": ["assets/proj/p00_h.jpg", "assets/proj/p00_t0.jpg", "assets/proj/p00_t1.jpg"]}, {"year": "2017", "sub": "SEOYON E-HWA · SF-A1", "title": "서연이화 SF-A1 통합 시스템", "desc": "서연이화에서 제작한 비즈모델(SF-A1)의 조명 및 구동을 하나로 통합하는 제어 시스템을 개발했습니다.", "imgs": ["assets/proj/p01_h.jpg", "assets/proj/p01_t0.jpg", "assets/proj/p01_t1.jpg"]}, {"year": "2018", "sub": "KIA · CES CONCEPT", "title": "2019 CES KIA R.E.A.D.", "desc": "KIA R.E.A.D. 모델의 전장 시스템. Affectiva 기술로 탑승자의 감정을, 스티어링휠 심박센서로 심박을 측정해 경로를 추천하고 향기·마사지·사운드·시각효과를 구현했습니다.", "imgs": ["assets/proj/p02_h.jpg", "assets/proj/p02_t0.jpg", "assets/proj/p02_t1.jpg"]}, {"year": "2019", "sub": "SEOYON E-HWA · SF-A2", "title": "서연이화 SF-A2 통합 시스템", "desc": "비즈모델(SF-A2) 통합 시스템. Morphing Smart Surface, Real Wood·Stone·Metal, Artificial Leather 등 첨단 소재 연출과 통합 제어를 구현했습니다.", "imgs": ["assets/proj/p03_h.jpg", "assets/proj/p03_t0.jpg", "assets/proj/p03_t1.jpg"]}, {"year": "2020", "sub": "CHEONGNA · DISPLAY CONTROLLER", "title": "청라국제도시 전광판 제어기", "desc": "청라국제도시 전광판의 콘텐츠 연출과 시간 제어를 담당하는 전광판 제어기를 제작했습니다.", "imgs": ["assets/proj/p04_h.jpg", "assets/proj/p04_t0.jpg", "assets/proj/p04_t1.jpg"]}, {"year": "2020", "sub": "SAMSUNG · MODEL & STAGING", "title": "SAMSUNG Automotive Memory", "desc": "삼성 오토모티브 메모리 모델을 제작하고 전시 연출을 진행했습니다.", "imgs": ["assets/proj/p05_h.jpg"]}, {"year": "2020", "sub": "KAIST · LIFE SCIENCE", "title": "KAIST 생쥐 훈련·관리 시스템", "desc": "KAIST 생명과학과의 생쥐 훈련 및 관리 시스템을 개발했습니다.", "imgs": ["assets/proj/p06_h.jpg", "assets/proj/p06_t0.jpg", "assets/proj/p06_t1.jpg"]}, {"year": "2021", "sub": "GENESIS · CONCEPT", "title": "GENESIS X 컨셉카", "desc": "GENESIS X 컨셉카의 전장 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p07_h.jpg", "assets/proj/p07_t0.jpg"]}, {"year": "2021", "sub": "HYUNDAI · CES", "title": "2022 CES HYUNDAI Personal Mobility", "desc": "2022 CES HYUNDAI Personal Mobility 모델의 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p08_h.jpg", "assets/proj/p08_t0.jpg", "assets/proj/p08_t1.jpg"]}, {"year": "2021", "sub": "BEOKO · PRODUCT", "title": "㈜BEOKO UV Portable Lighting", "desc": "㈜BEOKO의 UV Portable Lighting 제품을 개발했습니다.", "imgs": ["assets/proj/p09_h.jpg", "assets/proj/p09_t0.jpg"]}, {"year": "2022", "sub": "GENESIS · CONCEPT", "title": "GENESIS SPEEDIUM 컨셉카", "desc": "GENESIS SPEEDIUM 컨셉카의 전장 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p10_h.jpg", "assets/proj/p10_t0.jpg", "assets/proj/p10_t1.jpg"]}, {"year": "2022", "sub": "GENESIS · CONCEPT", "title": "GENESIS CONVERTIBLE 컨셉카", "desc": "GENESIS CONVERTIBLE 컨셉카의 전장 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p11_h.jpg"]}, {"year": "2022", "sub": "HYUNDAI MOBIS · CES", "title": "2023 CES HYUNDAI MOBIS M VISION TO / HI", "desc": "2023 CES HYUNDAI MOBIS M VISION TO / HI 모델의 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p12_h.jpg"]}, {"year": "2022", "sub": "HYUNDAI MOBIS · EXPO", "title": "2022 서울 수소박람회 HYUNDAI MOBIS", "desc": "2022 서울 수소박람회 HYUNDAI MOBIS M VISION / TOGO의 전장 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p13_h.jpg", "assets/proj/p13_t0.jpg", "assets/proj/p13_t1.jpg"]}, {"year": "2023", "sub": "GENESIS · CONCEPT", "title": "제네시스 GV80 COUPE 컨셉카", "desc": "제네시스 GV80 COUPE 컨셉카의 통합 제어 시스템을 개발했습니다.", "imgs": ["assets/proj/p14_h.jpg"]}, {"year": "2023", "sub": "KIA · CONCEPT", "title": "기아 CT 컨셉카", "desc": "기아 CT 컨셉카의 통합 제어 시스템을 개발했습니다.", "imgs": ["assets/proj/p15_h.jpg", "assets/proj/p15_t0.jpg", "assets/proj/p15_t1.jpg"]}, {"year": "2023", "sub": "HYUNDAI ROTEM · MOBILITY", "title": "현대·로템 U-POD", "desc": "현대자동차·로템 U-POD의 구조 설계와 제작, 통합 제어 시스템을 개발했습니다.", "imgs": ["assets/proj/p16_h.jpg", "assets/proj/p16_t0.jpg"]}, {"year": "2023", "sub": "LG · CES", "title": "2024 CES LG전자 Alphable", "desc": "2024 CES LG전자 Alphable 모델의 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p17_h.jpg", "assets/proj/p17_t0.jpg", "assets/proj/p17_t1.jpg"]}, {"year": "2023", "sub": "HYUNDAI · CES", "title": "2024 CES 현대자동차 DICE", "desc": "2024 CES 현대자동차 DICE의 PND 모듈 제작 및 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p18_h.jpg", "assets/proj/p18_t0.jpg", "assets/proj/p18_t1.jpg"]}, {"year": "2024", "sub": "GENESIS · WORKING MOCK-UP", "title": "GENESIS NEOLUN 컨셉카", "desc": "GENESIS NEOLUN 컨셉카의 전장 통합 시스템과 워킹 목업을 제작했습니다. 실제 구동까지 구현한 대표 워킹 목업 프로젝트입니다.", "imgs": ["assets/proj/p19_h.jpg", "assets/proj/p19_t0.jpg"]}, {"year": "2024", "sub": "HYUNDAI · CONCEPT", "title": "HYUNDAI NH2 컨셉카", "desc": "HYUNDAI NH2 컨셉카의 통합 제어 시스템을 개발했습니다.", "imgs": ["assets/proj/p20_h.jpg", "assets/proj/p20_t0.jpg", "assets/proj/p20_t1.jpg"]}, {"year": "2025", "sub": "SEOYON E-HWA · 2025", "title": "서연이화 OASIS 통합 시스템", "desc": "서연이화 2025 비즈모델(OASIS)의 전장 통합 시스템을 개발했습니다.", "imgs": ["assets/proj/p21_h.jpg", "assets/proj/p21_t0.jpg"]}, {"year": "2025", "sub": "HYUNDAI · MICRO MOBILITY", "title": "현대 소형 모빌리티 (3W / 4W)", "desc": "대진테크가 제작한 인도향 소형 모빌리티(3W / 4W)의 조명 및 디스플레이 연출을 작업했습니다.", "imgs": ["assets/proj/p22_h.jpg", "assets/proj/p22_t0.jpg"]}, {"year": "2025", "sub": "HYUNDAI · FUTURE MOBILITY", "title": "현대 자율주행 휠체어", "desc": "현대 퓨처모빌리티 자율주행 휠체어의 휠 조명과 전동 발판 등 전동 파트를 제작했습니다.", "imgs": ["assets/proj/p23_h.jpg", "assets/proj/p23_t0.jpg"]}, {"year": "2025", "sub": "HYUNDAI · INSTALLATION", "title": "현대 수연재 (The Healing Wall)", "desc": "제5회 서울도시건축비엔날레에 현대자동차가 출품한 수연재(The Healing Wall)의 조명 작업을 진행했습니다.", "imgs": ["assets/proj/p24_h.jpg", "assets/proj/p24_t0.jpg", "assets/proj/p24_t1.jpg"]}, {"year": "2025", "sub": "HYUNDAI · HEY SLEEP", "title": "현대 모바일냅 (헤이슬립)", "desc": "현대자동차 ST1 기반의 1인용 수면공간을 제작했습니다. 조명·시트·냉/난방 시스템을 구현했습니다.", "imgs": ["assets/proj/p25_h.jpg", "assets/proj/p25_t0.jpg"]}, {"year": "2025", "sub": "HYUNDAI ROBOTICS · MobED", "title": "Urban Hopper (MobED 기반)", "desc": "현대로보틱스 MobED 기반의 Urban Hopper — 탑승·주행이 가능한 모빌리티를 제작했습니다.", "imgs": ["assets/proj/p26_h.jpg", "assets/proj/p26_t0.jpg", "assets/proj/p26_t1.jpg"]}, {"year": "2025", "sub": "HYUNDAI ROBOTICS · MobED PRO", "title": "Golf (MobED Pro 기반)", "desc": "MobED Pro 기반으로 골프백 적재 시스템과 냉/온장고, 골프 악세서리 보관함 등을 제작했습니다.", "imgs": ["assets/proj/p27_h.jpg", "assets/proj/p27_t0.jpg", "assets/proj/p27_t1.jpg"]}];
+const TR=[{"tag": "STATIC → WORKING", "title": "외관 재현을 넘어, 실제 동작을 검증", "detail": "과거의 목업은 외관 비례·표면 품질·컬러·조형감을 실제처럼 보여주는 ‘형상 확인·디자인 평가’가 핵심이었습니다. 최근에는 실제로 동작하고, 사용자 경험(UX)을 검증하며, 전장 시스템이 통합된 ‘워킹 목업’이 요구됩니다.", "points": ["과거 — 디자인 검토 중심 · 고정형 구조 · 외관 재현 우선", "현재 — 실제 동작·인터랙션 구현 · UX 검증 · 전장 통합", "자동차·모빌리티·전시·스마트 디바이스 분야에서 수요 급증"]}, {"tag": "EMBEDDED SYSTEM", "title": "목업 한 대가, 하나의 소형 제품", "detail": "최근 목업은 거의 하나의 ‘소형 제품 개발’ 수준으로 진화했습니다. MCU 제어부터 통신·센서·전원 회로까지 전기·전자 시스템을 통째로 설계하고 집적합니다.", "points": ["MCU 제어 · CAN / LIN 통신 · BLE · Wi-Fi", "센서 인터페이스 · 모터 제어 · LED 라이팅", "LCD / OLED UI · 배터리 시스템 · 충전 회로", "예 — 버튼→조명 반응, 도어 열림 감지, 앰비언트 라이팅, 시트 무빙, 음성 연동"]}, {"tag": "PROGRAMMING", "title": "기계적 움직임을 넘어, 시나리오로", "detail": "기계적 움직임·단순 ON/OFF 제어를 넘어, 시나리오 기반 동작과 UI/UX 연동이 핵심입니다. 현대차·기아 같은 완성차 기업은 초기 단계부터 실사용 경험을 검증하려 해 워킹 목업 요구 수준이 매우 높습니다.", "points": ["시나리오 기반 동작 시퀀스 · 상황별 시퀀스 재생", "앱 · 태블릿 · 무선 컨트롤", "센서 반응형 인터랙션 · 사용자 접근 감지 · 모터 자동 동작"]}, {"tag": "HMI", "title": "사용 경험을 검증하는 HMI 목업", "detail": "Human–Computer Interaction이 목업 제작에 깊이 들어오면서, 이제 ‘디자인 확인’보다 ‘사용 경험 검증’이 더 중요해졌습니다.", "points": ["터치 UX · 햅틱 반응", "GUI 애니메이션 · 음성 인터페이스", "제스처 인식 · 인터랙티브 디스플레이"]}, {"tag": "DIGITAL TWIN", "title": "실물과 디지털의 실시간 연결", "detail": "고급 목업은 더 이상 독립 장비가 아닙니다. 시뮬레이션·IoT·실시간 데이터와 결합해 ‘실물 + 디지털 콘텐츠’로 융합됩니다. 특히 모빌리티 전시에서 그 결합이 강해지고 있습니다.", "points": ["Unity 시뮬레이션 · Unreal Engine", "실시간 데이터 연동 · IoT 플랫폼", "CANoe 시뮬레이션 · ROS 로봇 인터페이스", "예 — 실제 모터 움직임과 3D UI 연동, 디지털 클러스터와 실물 버튼 동기화"]}, {"tag": "MANUFACTURING", "title": "수작업에서, 디지털·임베디드 제작으로", "detail": "수작업·목재/FRP·외형 위주 제작에서 디지털 가공과 임베디드 개발로 진화했습니다. 이제 목업 업체는 기구·전장·소프트웨어·UX·콘텐츠를 동시에 이해해야 합니다.", "points": ["CNC · 3D 프린팅 · 레이저 가공", "알루미늄 가공 · 아크릴 광학 가공", "PCB 제작 · 펌웨어 개발 · 앱 개발"]}, {"tag": "EXPERIENCE", "title": "전시물이 아니라, 브랜드 경험 플랫폼", "detail": "전시 목업은 관람객이 직접 조작하고 반응을 체험하며 인터랙션을 경험하는 방식으로 진화했습니다. 이제 목업은 단순 오브제가 아니라 브랜드 경험 플랫폼 역할을 합니다.", "points": ["미래 모빌리티 전시 · 스마트시티 전시 · CES 컨셉카", "브랜드 체험관 · 인터랙티브 쇼룸"]}];
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>40));
+const links=document.getElementById('links'),tg=document.getElementById('navtoggle');
+tg.onclick=()=>links.classList.toggle('show');
+links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('show'));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// animated counters
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){
+  const b=e.target,goal=+b.dataset.count,suf=b.dataset.suf||'';let n=0,step=Math.max(1,Math.round(goal/40));
+  const t=setInterval(()=>{n+=step;if(n>=goal){n=goal;clearInterval(t);}b.textContent=n+suf;},22);
+  cio.unobserve(b);}}),{threshold:.5});
+document.querySelectorAll('[data-count]').forEach(b=>cio.observe(b));
+document.querySelectorAll('.fbtn').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.fbtn').forEach(x=>x.classList.remove('active'));b.classList.add('active');
+  const f=b.dataset.f;document.querySelectorAll('.proj').forEach(p=>p.style.display=(f==='all'||p.dataset.year===f)?'':'none');
+});
+document.querySelectorAll('.faq-q').forEach(q=>q.onclick=()=>{
+  const it=q.parentElement,a=it.querySelector('.faq-a'),open=it.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(x=>{x.classList.remove('open');x.querySelector('.faq-a').style.maxHeight=null;});
+  if(!open){it.classList.add('open');a.style.maxHeight=a.scrollHeight+'px';}
+});
+// modal
+const modal=document.getElementById('modal'),mbody=document.getElementById('mbody');
+function openModal(htm){mbody.innerHTML=htm;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';}
+function closeModal(){modal.classList.remove('open');document.body.style.overflow='';}
+document.getElementById('mx').onclick=closeModal;
+document.getElementById('modalbg').onclick=closeModal;
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function projModal(i){
+  const p=PROJ[i];
+  const thumbs=p.imgs.map((s,k)=>`<img src="${s}" data-s="${s}" class="${k===0?'active':''}" alt="">`).join('');
+  openModal(`<div class="m-stage"><img id="mImg" src="${p.imgs[0]}" alt="${p.title}"></div>`+
+    (p.imgs.length>1?`<div class="m-thumbs">${thumbs}</div>`:``)+
+    `<div class="m-meta"><div class="py">${p.year} · ${p.sub}</div><h3>${p.title}</h3><p>${p.desc}</p></div>`);
+  const big=document.getElementById('mImg');
+  mbody.querySelectorAll('.m-thumbs img').forEach(t=>t.onclick=()=>{
+    big.src=t.dataset.s;mbody.querySelectorAll('.m-thumbs img').forEach(x=>x.classList.remove('active'));t.classList.add('active');
+  });
+}
+function trendModal(i){
+  const t=TR[i];
+  openModal(`<div class="m-trend"><span class="t-tag">${t.tag}</span><h3>${t.title}</h3>`+
+    `<p class="m-detail">${t.detail}</p><ul>${t.points.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+}
+document.querySelectorAll('.proj').forEach(c=>{
+  const i=+c.dataset.i;c.onclick=()=>projModal(i);
+  c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();projModal(i);}};
+});
+document.querySelectorAll('.trend').forEach(c=>{
+  const i=+c.dataset.i;c.onclick=()=>trendModal(i);
+  c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();trendModal(i);}};
+});
+</script>
+</body>
+</html>
